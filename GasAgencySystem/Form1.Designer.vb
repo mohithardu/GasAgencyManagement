@@ -8,6 +8,7 @@ Partial Class Form1
     Friend WithEvents btnCustomer As Button
     Friend WithEvents btnCylinder As Button
     Friend WithEvents btnBooking As Button
+    Friend WithEvents btnBilling As Button
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
@@ -16,36 +17,43 @@ Partial Class Form1
         btnCustomer = New Button()
         btnCylinder = New Button()
         btnBooking = New Button()
+        btnBilling = New Button()
 
         SuspendLayout()
 
         ' ===== STATUS LABEL =====
         lblStatus.AutoSize = True
-        lblStatus.Location = New Point(100, 40)
+        lblStatus.Location = New Point(100, 30)
         lblStatus.Text = "Checking connection..."
 
-        ' ===== CUSTOMER BUTTON =====
+        ' ===== CUSTOMER =====
         btnCustomer.Text = "Customer Module"
-        btnCustomer.Location = New Point(100, 90)
+        btnCustomer.Location = New Point(100, 70)
         btnCustomer.Size = New Size(200, 40)
 
-        ' ===== CYLINDER BUTTON =====
+        ' ===== CYLINDER =====
         btnCylinder.Text = "Cylinder Module"
-        btnCylinder.Location = New Point(100, 140)
+        btnCylinder.Location = New Point(100, 120)
         btnCylinder.Size = New Size(200, 40)
 
-        ' ===== BOOKING BUTTON =====
+        ' ===== BOOKING =====
         btnBooking.Text = "Booking Module"
-        btnBooking.Location = New Point(100, 190)
+        btnBooking.Location = New Point(100, 170)
         btnBooking.Size = New Size(200, 40)
 
+        ' ===== BILLING =====
+        btnBilling.Text = "Billing Module"
+        btnBilling.Location = New Point(100, 220)
+        btnBilling.Size = New Size(200, 40)
+
         ' ===== FORM =====
-        ClientSize = New Size(400, 300)
+        ClientSize = New Size(400, 320)
 
         Controls.Add(lblStatus)
         Controls.Add(btnCustomer)
         Controls.Add(btnCylinder)
         Controls.Add(btnBooking)
+        Controls.Add(btnBilling)
 
         StartPosition = FormStartPosition.CenterScreen
         Text = "Gas Agency Dashboard"

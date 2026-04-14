@@ -43,4 +43,10 @@ Public Class Form1
         f.Show()
     End Sub
 
+    ' ===== OPEN BILLING =====
+    Private Sub btnBilling_Click(sender As Object, e As EventArgs) Handles btnBilling.Click
+        Dim f As New BillingForm()
+        f.Show()
+    End Sub
+
 End Class
