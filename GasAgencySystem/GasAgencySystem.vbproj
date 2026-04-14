@@ -9,6 +9,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="BLL\**" />
+    <Compile Remove="DAL\**" />
+    <Compile Remove="Models\**" />
+    <Compile Remove="UI\**" />
+    <EmbeddedResource Remove="BLL\**" />
+    <EmbeddedResource Remove="DAL\**" />
+    <EmbeddedResource Remove="Models\**" />
+    <EmbeddedResource Remove="UI\**" />
+    <None Remove="BLL\**" />
+    <None Remove="DAL\**" />
+    <None Remove="Models\**" />
+    <None Remove="UI\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Import Include="System.Data" />
     <Import Include="System.Drawing" />
     <Import Include="System.Windows.Forms" />
@@ -31,13 +46,6 @@
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
     </None>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="DAL\" />
-    <Folder Include="BLL\" />
-    <Folder Include="Models\" />
-    <Folder Include="UI\" />
   </ItemGroup>
 
 </Project>
