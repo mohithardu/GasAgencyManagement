@@ -6,7 +6,7 @@ Public Class Form1
         CheckConnection()
     End Sub
 
-    ' ===== DATABASE CONNECTION CHECK =====
+    ' ===== DATABASE CONNECTION =====
     Private Sub CheckConnection()
 
         Dim connString As String = "server=localhost;user id=root;password=root;database=GasAgencyDB;"
@@ -25,16 +25,22 @@ Public Class Form1
 
     End Sub
 
-    ' ===== OPEN CUSTOMER FORM =====
+    ' ===== OPEN CUSTOMER =====
     Private Sub btnCustomer_Click(sender As Object, e As EventArgs) Handles btnCustomer.Click
-        Dim frm As New CustomerForm()
-        frm.Show()
+        Dim f As New CustomerForm()
+        f.Show()
     End Sub
 
-    ' ===== OPEN CYLINDER FORM =====
+    ' ===== OPEN CYLINDER =====
     Private Sub btnCylinder_Click(sender As Object, e As EventArgs) Handles btnCylinder.Click
-        Dim frm As New CylinderForm()
-        frm.Show()
+        Dim f As New CylinderForm()
+        f.Show()
+    End Sub
+
+    ' ===== OPEN BOOKING =====
+    Private Sub btnBooking_Click(sender As Object, e As EventArgs) Handles btnBooking.Click
+        Dim f As New BookingForm()
+        f.Show()
     End Sub
 
 End Class

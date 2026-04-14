@@ -152,7 +152,7 @@ These must be inserted automatically if not present:
 ## 🧾 2.4 Billing Module
 
 ### Features:
-
+* BIlling only that which not previos billed. 
 * Generate Bill from Booking
 * Calculate Total Amount
 * Print Bill
