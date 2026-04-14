@@ -2,13 +2,12 @@
 Partial Class Form1
     Inherits System.Windows.Forms.Form
 
-    'Required by the Windows Form Designer
     Private components As System.ComponentModel.IContainer
 
-    ' Label declaration (IMPORTANT)
-    Friend WithEvents lblStatus As System.Windows.Forms.Label
+    Friend WithEvents lblStatus As Label
+    Friend WithEvents btnCustomer As Button
+    Friend WithEvents btnCylinder As Button
 
-    'Dispose
     <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(disposing As Boolean)
         Try
@@ -20,32 +19,42 @@ Partial Class Form1
         End Try
     End Sub
 
-    'Initialize UI
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+
         lblStatus = New Label()
+        btnCustomer = New Button()
+        btnCylinder = New Button()
+
         SuspendLayout()
-        ' 
-        ' lblStatus
-        ' 
+
+        ' ===== STATUS LABEL =====
         lblStatus.AutoSize = True
-        lblStatus.Location = New Point(120, 80)
-        lblStatus.Name = "lblStatus"
-        lblStatus.Size = New Size(155, 20)
-        lblStatus.TabIndex = 0
+        lblStatus.Location = New Point(100, 50)
         lblStatus.Text = "Checking connection..."
-        ' 
-        ' Form1
-        ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(420, 264)
+
+        ' ===== CUSTOMER BUTTON =====
+        btnCustomer.Text = "Customer Module"
+        btnCustomer.Location = New Point(100, 100)
+        btnCustomer.Size = New Size(200, 40)
+
+        ' ===== CYLINDER BUTTON =====
+        btnCylinder.Text = "Cylinder Module"
+        btnCylinder.Location = New Point(100, 160)
+        btnCylinder.Size = New Size(200, 40)
+
+        ' ===== FORM =====
+        ClientSize = New Size(400, 300)
         Controls.Add(lblStatus)
-        Name = "Form1"
+        Controls.Add(btnCustomer)
+        Controls.Add(btnCylinder)
+
         StartPosition = FormStartPosition.CenterScreen
-        Text = "Gas Agency System"
+        Text = "Gas Agency Dashboard"
+
         ResumeLayout(False)
         PerformLayout()
+
     End Sub
 
 End Class

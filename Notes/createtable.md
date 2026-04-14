@@ -39,9 +39,16 @@ CREATE TABLE Cylinder (
     GST DECIMAL(5,2) NOT NULL,
 
     CONSTRAINT chk_stock CHECK (Stock >= 0),
-    CONSTRAINT chk_price CHECK (Price > 0),
+    CONSTRAINT chk_price CHECK (Price >= 0),
     CONSTRAINT chk_gst CHECK (GST >= 0 AND GST <= 100)
 );
+
+INSERT INTO Cylinder (CylinderType, Stock, Price, GST) VALUES
+('Domestic Cylinders', 0, 0, 0),
+('Commercial Cylinders', 0, 0, 0),
+('Small / Portable Cylinders', 0, 0, 0),
+('Industrial Cylinders', 0, 0, 0),
+('Specialized Gas Cylinders', 0, 0, 0);
 ```
 
 ---
