@@ -171,24 +171,41 @@ Public Class BillingForm
 
         Dim txt As String = ""
 
-        txt &= "===== GAS AGENCY INVOICE =====" & vbCrLf
-        txt &= "Bill ID: " & r("BillID") & vbCrLf
-        txt &= "Date: " & r("BillDate") & vbCrLf & vbCrLf
+        txt &= "=====================================" & vbCrLf
+        txt &= "        GAS AGENCY INVOICE" & vbCrLf
+        txt &= "=====================================" & vbCrLf & vbCrLf
 
-        txt &= "Customer:" & vbCrLf
-        txt &= r("Name") & " | " & r("Phone") & vbCrLf
-        txt &= r("Address") & vbCrLf & vbCrLf
+        txt &= "Bill ID      : " & r("BillID") & vbCrLf
+        txt &= "Bill Date    : " & Convert.ToDateTime(r("BillDate")).ToString("yyyy-MM-dd") & vbCrLf
 
-        txt &= "Cylinder: " & r("CylinderType") & vbCrLf
-        txt &= "Qty: " & r("Quantity") & vbCrLf
-        txt &= "Price: " & r("Price") & vbCrLf
-        txt &= "GST: " & r("GST") & "%" & vbCrLf & vbCrLf
+        txt &= vbCrLf & "-------------------------------------" & vbCrLf
+        txt &= "CUSTOMER DETAILS" & vbCrLf
+        txt &= "-------------------------------------" & vbCrLf
 
-        txt &= "TOTAL: " & r("TotalAmount") & vbCrLf
-        txt &= "GST: " & r("GSTAmount") & vbCrLf
-        txt &= "FINAL: " & r("FinalAmount") & vbCrLf
+        txt &= "Name         : " & r("Name") & vbCrLf
+        txt &= "Phone        : " & r("Phone") & vbCrLf
+        txt &= "Address      : " & r("Address") & vbCrLf
 
-        txt &= vbCrLf & "Thank You!"
+        txt &= vbCrLf & "-------------------------------------" & vbCrLf
+        txt &= "CYLINDER DETAILS" & vbCrLf
+        txt &= "-------------------------------------" & vbCrLf
+
+        txt &= "Type         : " & r("CylinderType") & vbCrLf
+        txt &= "Quantity     : " & r("Quantity") & vbCrLf
+        txt &= "Price        : ₹" & r("Price") & vbCrLf
+        txt &= "GST          : " & r("GST") & "%" & vbCrLf
+
+        txt &= vbCrLf & "-------------------------------------" & vbCrLf
+        txt &= "BILL SUMMARY" & vbCrLf
+        txt &= "-------------------------------------" & vbCrLf
+
+        txt &= "Total Amount : ₹" & r("TotalAmount") & vbCrLf
+        txt &= "GST Amount   : ₹" & r("GSTAmount") & vbCrLf
+        txt &= "Final Amount : ₹" & r("FinalAmount") & vbCrLf
+
+        txt &= vbCrLf & "=====================================" & vbCrLf
+        txt &= "      THANK YOU VISIT AGAIN" & vbCrLf
+        txt &= "=====================================" & vbCrLf
 
         Return txt
 
