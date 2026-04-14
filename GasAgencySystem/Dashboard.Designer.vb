@@ -1,69 +1,114 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+﻿Imports MaterialSkin.Controls
+Imports MaterialSkin
+Imports System.Drawing
+
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Dashboard
-    Inherits System.Windows.Forms.Form
+    Inherits MaterialForm
 
-    Private components As System.ComponentModel.IContainer
+    Private lblTitle As MaterialLabel
+    Private lblStatus As MaterialLabel
+    Private table As TableLayoutPanel
 
-    Friend WithEvents lblStatus As Label
-    Friend WithEvents btnCustomer As Button
-    Friend WithEvents btnCylinder As Button
-    Friend WithEvents btnBooking As Button
-    Friend WithEvents btnBilling As Button
-    Friend WithEvents btnReports As Button
+    Private btnCustomer As MaterialButton
+    Private btnCylinder As MaterialButton
+    Private btnBooking As MaterialButton
+    Private btnBilling As MaterialButton
+    Private btnReports As MaterialButton
 
-    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
 
-        lblStatus = New Label()
-        btnCustomer = New Button()
-        btnCylinder = New Button()
-        btnBooking = New Button()
-        btnBilling = New Button()
-        btnReports = New Button()
+        Me.lblTitle = New MaterialLabel()
+        Me.lblStatus = New MaterialLabel()
+        Me.table = New TableLayoutPanel()
 
-        SuspendLayout()
-
-        ' ================= LABEL =================
-        lblStatus.AutoSize = True
-        lblStatus.Location = New Point(120, 20)
-        lblStatus.Text = "Checking connection..."
-
-        ' ================= BUTTONS =================
-        btnCustomer.Text = "Customer"
-        btnCustomer.Location = New Point(120, 60)
-        btnCustomer.Size = New Size(160, 35)
-
-        btnCylinder.Text = "Cylinder"
-        btnCylinder.Location = New Point(120, 105)
-        btnCylinder.Size = New Size(160, 35)
-
-        btnBooking.Text = "Booking"
-        btnBooking.Location = New Point(120, 150)
-        btnBooking.Size = New Size(160, 35)
-
-        btnBilling.Text = "Billing"
-        btnBilling.Location = New Point(120, 195)
-        btnBilling.Size = New Size(160, 35)
-
-        btnReports.Text = "Reports"
-        btnReports.Location = New Point(120, 240)
-        btnReports.Size = New Size(160, 35)
+        Me.btnCustomer = New MaterialButton()
+        Me.btnCylinder = New MaterialButton()
+        Me.btnBooking = New MaterialButton()
+        Me.btnBilling = New MaterialButton()
+        Me.btnReports = New MaterialButton()
 
         ' ================= FORM =================
-        ClientSize = New Size(420, 320)
-        Text = "Gas Agency Dashboard"
-        StartPosition = FormStartPosition.CenterScreen
+        Me.Text = "GAS AGENCY DASHBOARD"
+        Me.StartPosition = FormStartPosition.CenterScreen
+        Me.Size = New Size(700, 500)
+        Me.Sizable = False
 
-        Controls.Add(lblStatus)
-        Controls.Add(btnCustomer)
-        Controls.Add(btnCylinder)
-        Controls.Add(btnBooking)
-        Controls.Add(btnBilling)
-        Controls.Add(btnReports)
 
-        ResumeLayout(False)
-        PerformLayout()
+        ' center horizontally
+        lblTitle.Location = New Point((Me.Width \ 2) - 180, 70)
 
+        ' optional: make it slightly modern grey tone
+        lblTitle.ForeColor = Color.FromArgb(40, 40, 40)
+
+        ' ================= STATUS =================
+        lblStatus.Text = "System Ready"
+        lblStatus.AutoSize = True
+        lblStatus.Location = New Point(300, 100)
+
+        ' ================= TABLE GRID =================
+        table.RowCount = 3
+        table.ColumnCount = 2
+        table.Size = New Size(560, 280)
+        table.Location = New Point(70, 150)
+
+        table.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50))
+        table.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50))
+
+        table.RowStyles.Add(New RowStyle(SizeType.Percent, 33))
+        table.RowStyles.Add(New RowStyle(SizeType.Percent, 33))
+        table.RowStyles.Add(New RowStyle(SizeType.Percent, 34))
+
+        table.BackColor = Color.White
+
+        ' ================= BUTTON STYLE =================
+        Dim btnSize As New Size(200, 55)
+
+        btnCustomer.Text = "CUSTOMER"
+        btnCustomer.Dock = DockStyle.Fill
+        btnCustomer.Margin = New Padding(10)
+        btnCustomer.Type = MaterialButton.MaterialButtonType.Contained
+
+        btnCylinder.Text = "CYLINDER"
+        btnCylinder.Dock = DockStyle.Fill
+        btnCylinder.Margin = New Padding(10)
+        btnCylinder.Type = MaterialButton.MaterialButtonType.Contained
+
+        btnBooking.Text = "BOOKING"
+        btnBooking.Dock = DockStyle.Fill
+        btnBooking.Margin = New Padding(10)
+        btnBooking.Type = MaterialButton.MaterialButtonType.Contained
+
+        btnBilling.Text = "BILLING"
+        btnBilling.Dock = DockStyle.Fill
+        btnBilling.Margin = New Padding(10)
+        btnBilling.Type = MaterialButton.MaterialButtonType.Contained
+
+        btnReports.Text = "REPORTS"
+        btnReports.Dock = DockStyle.Fill
+        btnReports.Margin = New Padding(10)
+        btnReports.Type = MaterialButton.MaterialButtonType.Contained
+
+        ' ================= GRID POSITION =================
+        table.Controls.Add(btnCustomer, 0, 0)
+        table.Controls.Add(btnCylinder, 1, 0)
+
+        table.Controls.Add(btnBooking, 0, 1)
+        table.Controls.Add(btnBilling, 1, 1)
+
+        table.Controls.Add(btnReports, 0, 2)
+        table.Controls.Add(New Label(), 1, 2) ' placeholder to keep grid balanced
+
+        ' ================= ADD =================
+        Me.Controls.Add(lblTitle)
+        Me.Controls.Add(lblStatus)
+        Me.Controls.Add(table)
+
+    End Sub
+
+    Private Sub Dashboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        Application.ExitThread()
+        Environment.Exit(0)
     End Sub
 
 End Class

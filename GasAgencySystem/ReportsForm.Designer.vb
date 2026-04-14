@@ -4,6 +4,9 @@ Partial Class ReportsForm
 
     Private components As System.ComponentModel.IContainer
 
+    Friend WithEvents pnlHeader As Panel
+    Friend WithEvents lblTitle As Label
+
     Friend WithEvents TabControl1 As TabControl
     Friend WithEvents tabCustomer As TabPage
     Friend WithEvents tabCylinder As TabPage
@@ -22,83 +25,132 @@ Partial Class ReportsForm
 
     Private Sub InitializeComponent()
 
-        TabControl1 = New TabControl()
+        Me.pnlHeader = New Panel()
+        Me.lblTitle = New Label()
 
-        tabCustomer = New TabPage("Customer")
-        tabCylinder = New TabPage("Cylinder")
-        tabBooking = New TabPage("Booking")
-        tabBilling = New TabPage("Billing")
+        Me.TabControl1 = New TabControl()
 
-        dgvCustomer = New DataGridView()
-        dgvCylinder = New DataGridView()
-        dgvBooking = New DataGridView()
-        dgvBilling = New DataGridView()
+        Me.tabCustomer = New TabPage("Customer")
+        Me.tabCylinder = New TabPage("Cylinder")
+        Me.tabBooking = New TabPage("Booking")
+        Me.tabBilling = New TabPage("Billing")
 
-        btnPrintCustomer = New Button()
-        btnPrintCylinder = New Button()
-        btnPrintBooking = New Button()
-        btnPrintBilling = New Button()
+        Me.dgvCustomer = New DataGridView()
+        Me.dgvCylinder = New DataGridView()
+        Me.dgvBooking = New DataGridView()
+        Me.dgvBilling = New DataGridView()
+
+        Me.btnPrintCustomer = New Button()
+        Me.btnPrintCylinder = New Button()
+        Me.btnPrintBooking = New Button()
+        Me.btnPrintBilling = New Button()
 
         SuspendLayout()
 
+        ' ================= HEADER =================
+        pnlHeader.BackColor = Color.FromArgb(15, 23, 42)
+        pnlHeader.Dock = DockStyle.Top
+        pnlHeader.Height = 60
+
+        lblTitle.Text = "REPORTS MODULE"
+        lblTitle.ForeColor = Color.White
+        lblTitle.Font = New Font("Segoe UI", 14, FontStyle.Bold)
+        lblTitle.Location = New Point(20, 15)
+        lblTitle.AutoSize = True
+
+        pnlHeader.Controls.Add(lblTitle)
+
         ' ================= TAB CONTROL =================
         TabControl1.Dock = DockStyle.Fill
+        TabControl1.Font = New Font("Segoe UI", 10)
 
-        ' ================= GRID =================
-        dgvCustomer.Dock = DockStyle.Bottom
-        dgvCylinder.Dock = DockStyle.Bottom
-        dgvBooking.Dock = DockStyle.Bottom
-        dgvBilling.Dock = DockStyle.Bottom
+        ' ================= COMMON GRID STYLE =================
+        ConfigureGrid(dgvCustomer)
+        ConfigureGrid(dgvCylinder)
+        ConfigureGrid(dgvBooking)
+        ConfigureGrid(dgvBilling)
 
-        dgvCustomer.Height = 420
-        dgvCylinder.Height = 420
-        dgvBooking.Height = 420
-        dgvBilling.Height = 420
+        ' ================= BUTTON STYLE =================
+        StyleButton(btnPrintCustomer)
+        StyleButton(btnPrintCylinder)
+        StyleButton(btnPrintBooking)
+        StyleButton(btnPrintBilling)
 
-        dgvCustomer.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        dgvCylinder.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        dgvBooking.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        dgvBilling.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        btnPrintCustomer.Text = "PRINT REPORT"
+        btnPrintCylinder.Text = "PRINT REPORT"
+        btnPrintBooking.Text = "PRINT REPORT"
+        btnPrintBilling.Text = "PRINT REPORT"
 
-        ' ================= BUTTONS =================
-        btnPrintCustomer.Text = "Print"
-        btnPrintCylinder.Text = "Print"
-        btnPrintBooking.Text = "Print"
-        btnPrintBilling.Text = "Print"
-
-        btnPrintCustomer.Location = New Point(20, 10)
-        btnPrintCylinder.Location = New Point(20, 10)
-        btnPrintBooking.Location = New Point(20, 10)
-        btnPrintBilling.Location = New Point(20, 10)
-
-        ' ================= ADD CUSTOMER =================
+        ' ================= CUSTOMER TAB =================
         tabCustomer.Controls.Add(btnPrintCustomer)
         tabCustomer.Controls.Add(dgvCustomer)
 
-        ' ================= ADD CYLINDER =================
+        btnPrintCustomer.Location = New Point(15, 10)
+        dgvCustomer.Location = New Point(15, 50)
+        dgvCustomer.Size = New Size(840, 420)
+
+        ' ================= CYLINDER TAB =================
         tabCylinder.Controls.Add(btnPrintCylinder)
         tabCylinder.Controls.Add(dgvCylinder)
 
-        ' ================= ADD BOOKING =================
+        btnPrintCylinder.Location = New Point(15, 10)
+        dgvCylinder.Location = New Point(15, 50)
+        dgvCylinder.Size = New Size(840, 420)
+
+        ' ================= BOOKING TAB =================
         tabBooking.Controls.Add(btnPrintBooking)
         tabBooking.Controls.Add(dgvBooking)
 
-        ' ================= ADD BILLING =================
+        btnPrintBooking.Location = New Point(15, 10)
+        dgvBooking.Location = New Point(15, 50)
+        dgvBooking.Size = New Size(840, 420)
+
+        ' ================= BILLING TAB =================
         tabBilling.Controls.Add(btnPrintBilling)
         tabBilling.Controls.Add(dgvBilling)
 
-        ' ================= TABS =================
+        btnPrintBilling.Location = New Point(15, 10)
+        dgvBilling.Location = New Point(15, 50)
+        dgvBilling.Size = New Size(840, 420)
+
+        ' ================= ADD TABS =================
         TabControl1.TabPages.Add(tabCustomer)
         TabControl1.TabPages.Add(tabCylinder)
         TabControl1.TabPages.Add(tabBooking)
         TabControl1.TabPages.Add(tabBilling)
 
-        Controls.Add(TabControl1)
+        ' ================= FORM =================
+        Me.ClientSize = New Size(900, 550)
+        Me.Text = "Reports Module"
+        Me.StartPosition = FormStartPosition.CenterScreen
+        Me.BackColor = Color.FromArgb(243, 244, 246)
 
-        Text = "Reports Module"
-        ClientSize = New Size(900, 550)
+        Me.Controls.Add(TabControl1)
+        Me.Controls.Add(pnlHeader)
 
         ResumeLayout(False)
+
+    End Sub
+
+    ' ================= GRID STYLE METHOD =================
+    Private Sub ConfigureGrid(dgv As DataGridView)
+
+        dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        dgv.BackgroundColor = Color.White
+        dgv.BorderStyle = BorderStyle.None
+        dgv.RowHeadersVisible = False
+        dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        dgv.ReadOnly = True
+
+    End Sub
+
+    ' ================= BUTTON STYLE METHOD =================
+    Private Sub StyleButton(btn As Button)
+
+        btn.Size = New Size(130, 30)
+        btn.BackColor = Color.FromArgb(34, 197, 94)
+        btn.ForeColor = Color.White
+        btn.FlatStyle = FlatStyle.Flat
 
     End Sub
 

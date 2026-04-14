@@ -4,7 +4,11 @@ Partial Class BookingForm
 
     Private components As System.ComponentModel.IContainer
 
+    Friend WithEvents pnlHeader As Panel
     Friend WithEvents lblTitle As Label
+
+    Friend WithEvents pnlForm As Panel
+
     Friend WithEvents lblCustomer As Label
     Friend WithEvents lblName As Label
     Friend WithEvents lblCylinder As Label
@@ -20,149 +24,132 @@ Partial Class BookingForm
     Friend WithEvents btnBook As Button
     Friend WithEvents dgvBooking As DataGridView
 
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        lblTitle = New Label()
-        lblCustomer = New Label()
-        lblName = New Label()
-        lblCylinder = New Label()
-        lblStock = New Label()
-        lblQty = New Label()
-        cmbCustomer = New ComboBox()
-        txtName = New TextBox()
-        cmbCylinder = New ComboBox()
-        txtStock = New TextBox()
-        txtQty = New TextBox()
-        btnBook = New Button()
-        dgvBooking = New DataGridView()
-        CType(dgvBooking, ComponentModel.ISupportInitialize).BeginInit()
-        SuspendLayout()
-        ' 
-        ' lblTitle
-        ' 
-        lblTitle.Font = New Font("Segoe UI", 16.0F, FontStyle.Bold)
-        lblTitle.Location = New Point(250, 10)
-        lblTitle.Name = "lblTitle"
-        lblTitle.Size = New Size(379, 44)
-        lblTitle.TabIndex = 0
-        lblTitle.Text = "Booking Management"
-        ' 
-        ' lblCustomer
-        ' 
-        lblCustomer.Location = New Point(30, 70)
-        lblCustomer.Name = "lblCustomer"
-        lblCustomer.Size = New Size(100, 23)
-        lblCustomer.TabIndex = 1
-        lblCustomer.Text = "Customer ID"
-        ' 
-        ' lblName
-        ' 
-        lblName.Location = New Point(30, 110)
-        lblName.Name = "lblName"
-        lblName.Size = New Size(100, 23)
-        lblName.TabIndex = 2
-        lblName.Text = "Customer Name"
-        ' 
-        ' lblCylinder
-        ' 
-        lblCylinder.Location = New Point(30, 150)
-        lblCylinder.Name = "lblCylinder"
-        lblCylinder.Size = New Size(100, 23)
-        lblCylinder.TabIndex = 3
-        lblCylinder.Text = "Cylinder Type"
-        ' 
-        ' lblStock
-        ' 
-        lblStock.Location = New Point(30, 190)
-        lblStock.Name = "lblStock"
-        lblStock.Size = New Size(100, 23)
-        lblStock.TabIndex = 4
-        lblStock.Text = "Available Stock"
-        ' 
-        ' lblQty
-        ' 
-        lblQty.Location = New Point(30, 230)
-        lblQty.Name = "lblQty"
-        lblQty.Size = New Size(100, 23)
-        lblQty.TabIndex = 5
+
+        Me.pnlHeader = New Panel()
+        Me.lblTitle = New Label()
+
+        Me.pnlForm = New Panel()
+
+        Me.lblCustomer = New Label()
+        Me.lblName = New Label()
+        Me.lblCylinder = New Label()
+        Me.lblStock = New Label()
+        Me.lblQty = New Label()
+
+        Me.cmbCustomer = New ComboBox()
+        Me.txtName = New TextBox()
+        Me.cmbCylinder = New ComboBox()
+        Me.txtStock = New TextBox()
+        Me.txtQty = New TextBox()
+
+        Me.btnBook = New Button()
+        Me.dgvBooking = New DataGridView()
+
+        CType(Me.dgvBooking, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+
+        ' ================= HEADER =================
+        pnlHeader.BackColor = Color.FromArgb(30, 41, 59)
+        pnlHeader.Dock = DockStyle.Top
+        pnlHeader.Height = 70
+
+        lblTitle.Text = "BOOKING MANAGEMENT"
+        lblTitle.ForeColor = Color.White
+        lblTitle.Font = New Font("Segoe UI", 16, FontStyle.Bold)
+        lblTitle.AutoSize = True
+        lblTitle.Location = New Point(20, 20)
+
+        pnlHeader.Controls.Add(lblTitle)
+
+        ' ================= FORM PANEL =================
+        pnlForm.BackColor = Color.White
+        pnlForm.Location = New Point(20, 90)
+        pnlForm.Size = New Size(380, 240)
+        pnlForm.BorderStyle = BorderStyle.FixedSingle
+
+        ' Labels
+        lblCustomer.Text = "Customer"
+        lblCustomer.Location = New Point(15, 20)
+
+        lblName.Text = "Name"
+        lblName.Location = New Point(15, 60)
+
+        lblCylinder.Text = "Cylinder"
+        lblCylinder.Location = New Point(15, 100)
+
+        lblStock.Text = "Stock"
+        lblStock.Location = New Point(15, 140)
+
         lblQty.Text = "Quantity"
-        ' 
-        ' cmbCustomer
-        ' 
-        cmbCustomer.Location = New Point(180, 70)
-        cmbCustomer.Name = "cmbCustomer"
-        cmbCustomer.Size = New Size(200, 28)
-        cmbCustomer.TabIndex = 6
-        ' 
-        ' txtName
-        ' 
-        txtName.Location = New Point(180, 110)
-        txtName.Name = "txtName"
+        lblQty.Location = New Point(15, 180)
+
+        ' Inputs
+        cmbCustomer.Location = New Point(120, 15)
+        cmbCustomer.Size = New Size(230, 28)
+        cmbCustomer.DropDownStyle = ComboBoxStyle.DropDownList
+
+        txtName.Location = New Point(120, 55)
+        txtName.Size = New Size(230, 27)
         txtName.ReadOnly = True
-        txtName.Size = New Size(200, 27)
-        txtName.TabIndex = 7
-        ' 
-        ' cmbCylinder
-        ' 
-        cmbCylinder.Location = New Point(180, 150)
-        cmbCylinder.Name = "cmbCylinder"
-        cmbCylinder.Size = New Size(200, 28)
-        cmbCylinder.TabIndex = 8
-        ' 
-        ' txtStock
-        ' 
-        txtStock.Location = New Point(180, 190)
-        txtStock.Name = "txtStock"
+
+        cmbCylinder.Location = New Point(120, 95)
+        cmbCylinder.Size = New Size(230, 28)
+        cmbCylinder.DropDownStyle = ComboBoxStyle.DropDownList
+
+        txtStock.Location = New Point(120, 135)
+        txtStock.Size = New Size(230, 27)
         txtStock.ReadOnly = True
-        txtStock.Size = New Size(200, 27)
-        txtStock.TabIndex = 9
-        ' 
-        ' txtQty
-        ' 
-        txtQty.Location = New Point(180, 230)
-        txtQty.Name = "txtQty"
-        txtQty.Size = New Size(200, 27)
-        txtQty.TabIndex = 10
-        ' 
-        ' btnBook
-        ' 
+
+        txtQty.Location = New Point(120, 175)
+        txtQty.Size = New Size(230, 27)
+
+        ' ================= BOOK BUTTON =================
+        btnBook.Text = "CONFIRM BOOKING"
         btnBook.Location = New Point(420, 150)
-        btnBook.Name = "btnBook"
-        btnBook.Size = New Size(150, 40)
-        btnBook.TabIndex = 11
-        btnBook.Text = "Confirm Booking"
-        ' 
-        ' dgvBooking
-        ' 
+        btnBook.Size = New Size(170, 45)
+
+        btnBook.BackColor = Color.FromArgb(34, 197, 94)
+        btnBook.ForeColor = Color.White
+        btnBook.FlatStyle = FlatStyle.Flat
+
+        ' ================= GRID =================
+        dgvBooking.Location = New Point(20, 350)
+        dgvBooking.Size = New Size(860, 260)
+
         dgvBooking.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        dgvBooking.ColumnHeadersHeight = 29
-        dgvBooking.Location = New Point(30, 300)
-        dgvBooking.Name = "dgvBooking"
-        dgvBooking.RowHeadersWidth = 51
-        dgvBooking.Size = New Size(720, 200)
-        dgvBooking.TabIndex = 12
-        ' 
-        ' BookingForm
-        ' 
-        ClientSize = New Size(800, 550)
-        Controls.Add(lblTitle)
-        Controls.Add(lblCustomer)
-        Controls.Add(lblName)
-        Controls.Add(lblCylinder)
-        Controls.Add(lblStock)
-        Controls.Add(lblQty)
-        Controls.Add(cmbCustomer)
-        Controls.Add(txtName)
-        Controls.Add(cmbCylinder)
-        Controls.Add(txtStock)
-        Controls.Add(txtQty)
-        Controls.Add(btnBook)
-        Controls.Add(dgvBooking)
-        Name = "BookingForm"
-        Text = "Booking Module"
-        CType(dgvBooking, ComponentModel.ISupportInitialize).EndInit()
-        ResumeLayout(False)
-        PerformLayout()
+        dgvBooking.BackgroundColor = Color.White
+        dgvBooking.BorderStyle = BorderStyle.None
+        dgvBooking.RowHeadersVisible = False
+        dgvBooking.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+
+        ' ================= FORM =================
+        Me.ClientSize = New Size(900, 650)
+        Me.Text = "Booking Management"
+        Me.StartPosition = FormStartPosition.CenterScreen
+        Me.BackColor = Color.FromArgb(243, 244, 246)
+
+        ' ================= ADD CONTROLS =================
+        pnlForm.Controls.Add(lblCustomer)
+        pnlForm.Controls.Add(lblName)
+        pnlForm.Controls.Add(lblCylinder)
+        pnlForm.Controls.Add(lblStock)
+        pnlForm.Controls.Add(lblQty)
+
+        pnlForm.Controls.Add(cmbCustomer)
+        pnlForm.Controls.Add(txtName)
+        pnlForm.Controls.Add(cmbCylinder)
+        pnlForm.Controls.Add(txtStock)
+        pnlForm.Controls.Add(txtQty)
+
+        Me.Controls.Add(pnlHeader)
+        Me.Controls.Add(pnlForm)
+        Me.Controls.Add(btnBook)
+        Me.Controls.Add(dgvBooking)
+
+        CType(Me.dgvBooking, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
 
     End Sub
-
 End Class

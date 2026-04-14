@@ -4,7 +4,11 @@ Partial Class CylinderForm
 
     Private components As System.ComponentModel.IContainer
 
+    Friend WithEvents pnlHeader As Panel
     Friend WithEvents lblTitle As Label
+
+    Friend WithEvents pnlForm As Panel
+
     Friend WithEvents lblType As Label
     Friend WithEvents lblStock As Label
     Friend WithEvents lblPrice As Label
@@ -21,7 +25,11 @@ Partial Class CylinderForm
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
 
+        Me.pnlHeader = New Panel()
         Me.lblTitle = New Label()
+
+        Me.pnlForm = New Panel()
+
         Me.lblType = New Label()
         Me.lblStock = New Label()
         Me.lblPrice = New Label()
@@ -38,75 +46,95 @@ Partial Class CylinderForm
         CType(Me.dgvCylinder, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
 
-        ' ================= TITLE =================
-        Me.lblTitle.AutoSize = True
-        Me.lblTitle.Font = New Font("Segoe UI", 16.0F, FontStyle.Bold)
-        Me.lblTitle.Location = New Point(320, 10)
-        Me.lblTitle.Text = "Cylinder Management"
+        ' ================= HEADER =================
+        pnlHeader.BackColor = Color.FromArgb(30, 41, 59)
+        pnlHeader.Dock = DockStyle.Top
+        pnlHeader.Height = 70
 
-        ' ================= LABELS =================
-        Me.lblType.Text = "Cylinder Type"
-        Me.lblType.Location = New Point(30, 70)
+        lblTitle.Text = "CYLINDER MANAGEMENT"
+        lblTitle.ForeColor = Color.White
+        lblTitle.Font = New Font("Segoe UI", 16, FontStyle.Bold)
+        lblTitle.AutoSize = True
+        lblTitle.Location = New Point(20, 20)
 
-        Me.lblStock.Text = "Stock"
-        Me.lblStock.Location = New Point(30, 110)
+        pnlHeader.Controls.Add(lblTitle)
 
-        Me.lblPrice.Text = "Price"
-        Me.lblPrice.Location = New Point(30, 150)
+        ' ================= FORM PANEL =================
+        pnlForm.BackColor = Color.White
+        pnlForm.Location = New Point(20, 90)
+        pnlForm.Size = New Size(360, 220)
+        pnlForm.BorderStyle = BorderStyle.FixedSingle
 
-        Me.lblGST.Text = "GST (%)"
-        Me.lblGST.Location = New Point(30, 190)
+        ' Labels
+        lblType.Text = "Type"
+        lblType.Location = New Point(15, 20)
 
-        ' ================= COMBOBOX =================
-        Me.cmbType.DropDownStyle = ComboBoxStyle.DropDownList
-        Me.cmbType.Location = New Point(150, 70)
-        Me.cmbType.Size = New Size(220, 28)
+        lblStock.Text = "Stock"
+        lblStock.Location = New Point(15, 60)
 
-        ' ================= TEXTBOXES =================
-        Me.txtStock.Location = New Point(150, 110)
-        Me.txtStock.Size = New Size(120, 27)
+        lblPrice.Text = "Price"
+        lblPrice.Location = New Point(15, 100)
 
-        Me.txtPrice.Location = New Point(150, 150)
-        Me.txtPrice.Size = New Size(120, 27)
+        lblGST.Text = "GST %"
+        lblGST.Location = New Point(15, 140)
 
-        Me.txtGST.Location = New Point(150, 190)
-        Me.txtGST.Size = New Size(120, 27)
+        ' Inputs
+        cmbType.Location = New Point(120, 15)
+        cmbType.Size = New Size(200, 28)
+        cmbType.DropDownStyle = ComboBoxStyle.DropDownList
 
-        ' ================= BUTTON =================
-        Me.btnSave.Text = "Save"
-        Me.btnSave.Location = New Point(420, 120)
-        Me.btnSave.Size = New Size(120, 45)
+        txtStock.Location = New Point(120, 55)
+        txtStock.Size = New Size(200, 27)
 
-        ' ================= GRID =================
-        Me.dgvCylinder.Location = New Point(30, 250)
-        Me.dgvCylinder.Size = New Size(820, 280)
-        Me.dgvCylinder.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvCylinder.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        Me.dgvCylinder.ReadOnly = True
+        txtPrice.Location = New Point(120, 95)
+        txtPrice.Size = New Size(200, 27)
+
+        txtGST.Location = New Point(120, 135)
+        txtGST.Size = New Size(200, 27)
+
+        ' ================= SAVE BUTTON =================
+        btnSave.Text = "Save / Update"
+        btnSave.Location = New Point(400, 120)
+        btnSave.Size = New Size(140, 40)
+
+        btnSave.BackColor = Color.FromArgb(59, 130, 246)
+        btnSave.ForeColor = Color.White
+        btnSave.FlatStyle = FlatStyle.Flat
+
+        ' ================= DATAGRID =================
+        dgvCylinder.Location = New Point(20, 330)
+        dgvCylinder.Size = New Size(860, 280)
+
+        dgvCylinder.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        dgvCylinder.BackgroundColor = Color.White
+        dgvCylinder.BorderStyle = BorderStyle.None
+        dgvCylinder.RowHeadersVisible = False
+        dgvCylinder.SelectionMode = DataGridViewSelectionMode.FullRowSelect
 
         ' ================= FORM =================
-        Me.ClientSize = New Size(900, 560)
-        Me.Controls.Add(Me.lblTitle)
-        Me.Controls.Add(Me.lblType)
-        Me.Controls.Add(Me.lblStock)
-        Me.Controls.Add(Me.lblPrice)
-        Me.Controls.Add(Me.lblGST)
-
-        Me.Controls.Add(Me.cmbType)
-        Me.Controls.Add(Me.txtStock)
-        Me.Controls.Add(Me.txtPrice)
-        Me.Controls.Add(Me.txtGST)
-
-        Me.Controls.Add(Me.btnSave)
-        Me.Controls.Add(Me.dgvCylinder)
-
+        Me.ClientSize = New Size(900, 650)
         Me.Text = "Cylinder Management"
         Me.StartPosition = FormStartPosition.CenterScreen
+        Me.BackColor = Color.FromArgb(243, 244, 246)
+
+        ' ================= ADD CONTROLS =================
+        pnlForm.Controls.Add(lblType)
+        pnlForm.Controls.Add(lblStock)
+        pnlForm.Controls.Add(lblPrice)
+        pnlForm.Controls.Add(lblGST)
+
+        pnlForm.Controls.Add(cmbType)
+        pnlForm.Controls.Add(txtStock)
+        pnlForm.Controls.Add(txtPrice)
+        pnlForm.Controls.Add(txtGST)
+
+        Me.Controls.Add(pnlHeader)
+        Me.Controls.Add(pnlForm)
+        Me.Controls.Add(btnSave)
+        Me.Controls.Add(dgvCylinder)
 
         CType(Me.dgvCylinder, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
-
 End Class

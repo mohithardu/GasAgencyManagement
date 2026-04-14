@@ -44,20 +44,37 @@ Public Class BillingForm
             conn.Open()
 
             Dim da As New MySqlDataAdapter("
-                SELECT BillID, BookingID, FinalAmount, BillDate 
-                FROM Billing
-                ORDER BY BillID DESC
-            ", conn)
+            SELECT b.BillID, b.BillDate,
+                   c.Name AS CustomerName,
+                   cy.CylinderType,
+                   bk.Quantity,
+                   cy.Price,
+                   cy.GST,
+                   b.TotalAmount,
+                   b.GSTAmount,
+                   b.FinalAmount
+            FROM Billing b
+            JOIN Booking bk ON b.BookingID = bk.BookingID
+            JOIN Customer c ON bk.CustomerID = c.CustomerID
+            JOIN Cylinder cy ON bk.CylinderID = cy.CylinderID
+            ORDER BY b.BillID DESC
+        ", conn)
 
             da.Fill(dt)
         End Using
 
-        dgvBills.DataSource = dt
+        ' ===== FIX COMBOBOX BINDING =====
+        cmbBillID.DataSource = Nothing
+        cmbBillID.Items.Clear()
+
         cmbBillID.DataSource = dt
         cmbBillID.DisplayMember = "BillID"
         cmbBillID.ValueMember = "BillID"
 
+        dgvBills.DataSource = dt
+
     End Sub
+
 
     ' ================= SHOW BOOKING DETAILS =================
     Private Sub cmbBooking_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cmbBooking.SelectedIndexChanged

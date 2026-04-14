@@ -1,80 +1,84 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Form1
-    Inherits System.Windows.Forms.Form
+    Inherits MaterialSkin.Controls.MaterialForm
 
     Private components As System.ComponentModel.IContainer
 
-    Friend WithEvents lblTitle As Label
-    Friend WithEvents lblUser As Label
-    Friend WithEvents lblPass As Label
+    Friend WithEvents lblTitle As MaterialSkin.Controls.MaterialLabel
+    Friend WithEvents txtUser As MaterialSkin.Controls.MaterialTextBox
+    Friend WithEvents txtPass As MaterialSkin.Controls.MaterialTextBox
+    Friend WithEvents btnLogin As MaterialSkin.Controls.MaterialButton
+    Friend WithEvents lblMsg As MaterialSkin.Controls.MaterialLabel
 
-    Friend WithEvents txtUser As TextBox
-    Friend WithEvents txtPass As TextBox
-
-    Friend WithEvents btnLogin As Button
-    Friend WithEvents lblMsg As Label
+    Private loginPanel As Panel
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
 
-        Me.lblTitle = New Label()
-        Me.lblUser = New Label()
-        Me.lblPass = New Label()
+        Me.lblTitle = New MaterialSkin.Controls.MaterialLabel()
+        Me.txtUser = New MaterialSkin.Controls.MaterialTextBox()
+        Me.txtPass = New MaterialSkin.Controls.MaterialTextBox()
+        Me.btnLogin = New MaterialSkin.Controls.MaterialButton()
+        Me.lblMsg = New MaterialSkin.Controls.MaterialLabel()
 
-        Me.txtUser = New TextBox()
-        Me.txtPass = New TextBox()
-
-        Me.btnLogin = New Button()
-        Me.lblMsg = New Label()
+        Me.loginPanel = New Panel()
 
         Me.SuspendLayout()
 
+        ' ================= FORM =================
+        Me.Text = "Login"
+        Me.StartPosition = FormStartPosition.CenterScreen
+        Me.Size = New Size(420, 520)
+        Me.Sizable = False
+
+        ' ================= LOGIN PANEL (CARD STYLE) =================
+        loginPanel.Size = New Size(340, 360)
+        loginPanel.Location = New Point(40, 90)
+        loginPanel.BackColor = Color.White
+        loginPanel.BorderStyle = BorderStyle.None
+
         ' ================= TITLE =================
         lblTitle.Text = "GAS AGENCY LOGIN"
-        lblTitle.Font = New Font("Segoe UI", 14, FontStyle.Bold)
-        lblTitle.Location = New Point(120, 20)
+        lblTitle.Font = New Font("Roboto", 20, FontStyle.Bold)
         lblTitle.AutoSize = True
+        lblTitle.Location = New Point(60, 20)
+        lblTitle.ForeColor = Color.FromArgb(40, 40, 40)
 
-        ' ================= USER =================
-        lblUser.Text = "Username"
-        lblUser.Location = New Point(60, 80)
-
-        txtUser.Location = New Point(60, 100)
-        txtUser.Width = 200
+        ' ================= USERNAME =================
+        txtUser.Hint = "Username"
+        txtUser.Location = New Point(40, 90)
+        txtUser.Size = New Size(260, 50)
 
         ' ================= PASSWORD =================
-        lblPass.Text = "Password"
-        lblPass.Location = New Point(60, 140)
-
-        txtPass.Location = New Point(60, 160)
-        txtPass.Width = 200
-        txtPass.PasswordChar = "*"c
+        txtPass.Hint = "Password"
+        txtPass.Location = New Point(40, 160)
+        txtPass.Size = New Size(260, 50)
+        txtPass.Password = True
 
         ' ================= LOGIN BUTTON =================
-        btnLogin.Text = "Login"
-        btnLogin.Location = New Point(60, 210)
-        btnLogin.Width = 200
+        btnLogin.Text = "LOGIN"
+        btnLogin.Location = New Point(40, 230)
+        btnLogin.Size = New Size(260, 45)
+        btnLogin.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained
+        btnLogin.HighEmphasis = True
 
         ' ================= MESSAGE =================
-        lblMsg.Location = New Point(60, 250)
-        lblMsg.AutoSize = True
+        lblMsg.Text = ""
         lblMsg.ForeColor = Color.Red
+        lblMsg.Location = New Point(40, 290)
+        lblMsg.AutoSize = True
 
-        ' ================= FORM =================
-        ClientSize = New Size(340, 320)
-        Text = "Login"
-        StartPosition = FormStartPosition.CenterScreen
+        ' ================= ADD CONTROLS TO PANEL =================
+        loginPanel.Controls.Add(lblTitle)
+        loginPanel.Controls.Add(txtUser)
+        loginPanel.Controls.Add(txtPass)
+        loginPanel.Controls.Add(btnLogin)
+        loginPanel.Controls.Add(lblMsg)
 
-        Controls.Add(lblTitle)
-        Controls.Add(lblUser)
-        Controls.Add(txtUser)
-        Controls.Add(lblPass)
-        Controls.Add(txtPass)
-        Controls.Add(btnLogin)
-        Controls.Add(lblMsg)
+        ' ================= ADD PANEL TO FORM =================
+        Me.Controls.Add(loginPanel)
 
-        ResumeLayout(False)
-        PerformLayout()
+        Me.ResumeLayout(False)
 
     End Sub
 
