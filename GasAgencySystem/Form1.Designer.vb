@@ -9,6 +9,7 @@ Partial Class Form1
     Friend WithEvents btnCylinder As Button
     Friend WithEvents btnBooking As Button
     Friend WithEvents btnBilling As Button
+    Friend WithEvents btnReports As Button
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
@@ -18,45 +19,47 @@ Partial Class Form1
         btnCylinder = New Button()
         btnBooking = New Button()
         btnBilling = New Button()
+        btnReports = New Button()
 
         SuspendLayout()
 
-        ' ===== STATUS LABEL =====
+        ' ================= LABEL =================
         lblStatus.AutoSize = True
-        lblStatus.Location = New Point(100, 30)
+        lblStatus.Location = New Point(120, 20)
         lblStatus.Text = "Checking connection..."
 
-        ' ===== CUSTOMER =====
-        btnCustomer.Text = "Customer Module"
-        btnCustomer.Location = New Point(100, 70)
-        btnCustomer.Size = New Size(200, 40)
+        ' ================= BUTTONS =================
+        btnCustomer.Text = "Customer"
+        btnCustomer.Location = New Point(120, 60)
+        btnCustomer.Size = New Size(160, 35)
 
-        ' ===== CYLINDER =====
-        btnCylinder.Text = "Cylinder Module"
-        btnCylinder.Location = New Point(100, 120)
-        btnCylinder.Size = New Size(200, 40)
+        btnCylinder.Text = "Cylinder"
+        btnCylinder.Location = New Point(120, 105)
+        btnCylinder.Size = New Size(160, 35)
 
-        ' ===== BOOKING =====
-        btnBooking.Text = "Booking Module"
-        btnBooking.Location = New Point(100, 170)
-        btnBooking.Size = New Size(200, 40)
+        btnBooking.Text = "Booking"
+        btnBooking.Location = New Point(120, 150)
+        btnBooking.Size = New Size(160, 35)
 
-        ' ===== BILLING =====
-        btnBilling.Text = "Billing Module"
-        btnBilling.Location = New Point(100, 220)
-        btnBilling.Size = New Size(200, 40)
+        btnBilling.Text = "Billing"
+        btnBilling.Location = New Point(120, 195)
+        btnBilling.Size = New Size(160, 35)
 
-        ' ===== FORM =====
-        ClientSize = New Size(400, 320)
+        btnReports.Text = "Reports"
+        btnReports.Location = New Point(120, 240)
+        btnReports.Size = New Size(160, 35)
+
+        ' ================= FORM =================
+        ClientSize = New Size(420, 320)
+        Text = "Gas Agency Dashboard"
+        StartPosition = FormStartPosition.CenterScreen
 
         Controls.Add(lblStatus)
         Controls.Add(btnCustomer)
         Controls.Add(btnCylinder)
         Controls.Add(btnBooking)
         Controls.Add(btnBilling)
-
-        StartPosition = FormStartPosition.CenterScreen
-        Text = "Gas Agency Dashboard"
+        Controls.Add(btnReports)
 
         ResumeLayout(False)
         PerformLayout()

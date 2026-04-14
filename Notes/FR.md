@@ -185,8 +185,6 @@ These must be inserted automatically if not present:
 
 ## 📊 2.5 Reports Module (Integrated)
 
-❗ No separate report module — reports inside each section.
-
 ### Reports:
 
 #### Customer Section:
@@ -200,16 +198,24 @@ These must be inserted automatically if not present:
 #### Booking Section:
 
 * Booking Report
+Date wise sections
+  sub section 
+  Fulfield / pending
 
 #### Billing Section:
 
 * Billing Report
+Date wise sections
+  sub section 
+  Fulfield / pending
 
 ### Features:
 
 * Filter by date
-* Print option
-* Export (optional: PDF/Excel)
+* print into pdf
+
+only Print button for each  report and seprate 
+Customer , Cyclinder mana, booking , billing 
 
 ---
 
