@@ -106,8 +106,10 @@ Public Class ReportsForm
                 SELECT 
                     b.BillID,
                     b.BookingID,
-                    c.Name AS CustomerName,
+                    c.Name AS CName,
                     cy.CylinderType,
+                    cy.Price,
+                    cy.GST AS 'GST%',
                     bk.Quantity,
                     b.TotalAmount,
                     b.GSTAmount,
