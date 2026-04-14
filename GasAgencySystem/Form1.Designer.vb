@@ -4,62 +4,74 @@ Partial Class Form1
 
     Private components As System.ComponentModel.IContainer
 
-    Friend WithEvents lblStatus As Label
-    Friend WithEvents btnCustomer As Button
-    Friend WithEvents btnCylinder As Button
-    Friend WithEvents btnBooking As Button
-    Friend WithEvents btnBilling As Button
-    Friend WithEvents btnReports As Button
+    Friend WithEvents lblTitle As Label
+    Friend WithEvents lblUser As Label
+    Friend WithEvents lblPass As Label
+
+    Friend WithEvents txtUser As TextBox
+    Friend WithEvents txtPass As TextBox
+
+    Friend WithEvents btnLogin As Button
+    Friend WithEvents lblMsg As Label
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
 
-        lblStatus = New Label()
-        btnCustomer = New Button()
-        btnCylinder = New Button()
-        btnBooking = New Button()
-        btnBilling = New Button()
-        btnReports = New Button()
+        Me.lblTitle = New Label()
+        Me.lblUser = New Label()
+        Me.lblPass = New Label()
 
-        SuspendLayout()
+        Me.txtUser = New TextBox()
+        Me.txtPass = New TextBox()
 
-        ' ================= LABEL =================
-        lblStatus.AutoSize = True
-        lblStatus.Location = New Point(120, 20)
-        lblStatus.Text = "Checking connection..."
+        Me.btnLogin = New Button()
+        Me.lblMsg = New Label()
 
-        ' ================= BUTTONS =================
-        btnCustomer.Text = "Customer"
-        btnCustomer.Location = New Point(120, 60)
-        btnCustomer.Size = New Size(160, 35)
+        Me.SuspendLayout()
 
-        btnCylinder.Text = "Cylinder"
-        btnCylinder.Location = New Point(120, 105)
-        btnCylinder.Size = New Size(160, 35)
+        ' ================= TITLE =================
+        lblTitle.Text = "GAS AGENCY LOGIN"
+        lblTitle.Font = New Font("Segoe UI", 14, FontStyle.Bold)
+        lblTitle.Location = New Point(120, 20)
+        lblTitle.AutoSize = True
 
-        btnBooking.Text = "Booking"
-        btnBooking.Location = New Point(120, 150)
-        btnBooking.Size = New Size(160, 35)
+        ' ================= USER =================
+        lblUser.Text = "Username"
+        lblUser.Location = New Point(60, 80)
 
-        btnBilling.Text = "Billing"
-        btnBilling.Location = New Point(120, 195)
-        btnBilling.Size = New Size(160, 35)
+        txtUser.Location = New Point(60, 100)
+        txtUser.Width = 200
 
-        btnReports.Text = "Reports"
-        btnReports.Location = New Point(120, 240)
-        btnReports.Size = New Size(160, 35)
+        ' ================= PASSWORD =================
+        lblPass.Text = "Password"
+        lblPass.Location = New Point(60, 140)
+
+        txtPass.Location = New Point(60, 160)
+        txtPass.Width = 200
+        txtPass.PasswordChar = "*"c
+
+        ' ================= LOGIN BUTTON =================
+        btnLogin.Text = "Login"
+        btnLogin.Location = New Point(60, 210)
+        btnLogin.Width = 200
+
+        ' ================= MESSAGE =================
+        lblMsg.Location = New Point(60, 250)
+        lblMsg.AutoSize = True
+        lblMsg.ForeColor = Color.Red
 
         ' ================= FORM =================
-        ClientSize = New Size(420, 320)
-        Text = "Gas Agency Dashboard"
+        ClientSize = New Size(340, 320)
+        Text = "Login"
         StartPosition = FormStartPosition.CenterScreen
 
-        Controls.Add(lblStatus)
-        Controls.Add(btnCustomer)
-        Controls.Add(btnCylinder)
-        Controls.Add(btnBooking)
-        Controls.Add(btnBilling)
-        Controls.Add(btnReports)
+        Controls.Add(lblTitle)
+        Controls.Add(lblUser)
+        Controls.Add(txtUser)
+        Controls.Add(lblPass)
+        Controls.Add(txtPass)
+        Controls.Add(btnLogin)
+        Controls.Add(lblMsg)
 
         ResumeLayout(False)
         PerformLayout()

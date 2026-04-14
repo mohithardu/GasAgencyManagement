@@ -1,66 +1,38 @@
-﻿Imports MySql.Data.MySqlClient
-
-Public Class Form1
+﻿Public Class Form1
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        CheckConnection()
-        BindEvents()
+        lblMsg.Text = ""
     End Sub
 
-    ' ================= BIND EVENTS =================
-    Private Sub BindEvents()
+    ' ================= LOGIN =================
+    Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnLogin.Click
 
-        AddHandler btnCustomer.Click, AddressOf OpenCustomer
-        AddHandler btnCylinder.Click, AddressOf OpenCylinder
-        AddHandler btnBooking.Click, AddressOf OpenBooking
-        AddHandler btnBilling.Click, AddressOf OpenBilling
-        AddHandler btnReports.Click, AddressOf OpenReports
+        Dim username As String = txtUser.Text.Trim()
+        Dim password As String = txtPass.Text.Trim()
 
-    End Sub
+        ' ===== VALIDATION =====
+        If username = "" Or password = "" Then
+            lblMsg.Text = "Please enter username and password"
+            Return
+        End If
 
-    ' ================= DB CONNECTION =================
-    Private Sub CheckConnection()
+        ' ===== STATIC ADMIN LOGIN =====
+        If username = "admin" And password = "admin" Then
 
-        Dim connString As String = "server=localhost;user id=root;password=root;database=gasagencydb;"
-        Dim conn As New MySqlConnection(connString)
+            lblMsg.ForeColor = Color.Green
+            lblMsg.Text = "Login successful..."
 
-        Try
-            conn.Open()
-            lblStatus.Text = "✅ MySQL Connected"
-            lblStatus.ForeColor = Color.Green
-            conn.Close()
+            ' OPEN DASHBOARD
+            Dim d As New Dashboard()
+            d.Show()
 
-        Catch ex As Exception
-            lblStatus.Text = "❌ DB Error: " & ex.Message
-            lblStatus.ForeColor = Color.Red
-        End Try
+            Me.Hide()
 
-    End Sub
+        Else
+            lblMsg.ForeColor = Color.Red
+            lblMsg.Text = "Invalid username or password"
+        End If
 
-    ' ================= NAVIGATION =================
-    Private Sub OpenCustomer(sender As Object, e As EventArgs)
-        Dim f As New CustomerForm()
-        f.Show()
-    End Sub
-
-    Private Sub OpenCylinder(sender As Object, e As EventArgs)
-        Dim f As New CylinderForm()
-        f.Show()
-    End Sub
-
-    Private Sub OpenBooking(sender As Object, e As EventArgs)
-        Dim f As New BookingForm()
-        f.Show()
-    End Sub
-
-    Private Sub OpenBilling(sender As Object, e As EventArgs)
-        Dim f As New BillingForm()
-        f.Show()
-    End Sub
-
-    Private Sub OpenReports(sender As Object, e As EventArgs)
-        Dim f As New ReportsForm()
-        f.Show()
     End Sub
 
 End Class
