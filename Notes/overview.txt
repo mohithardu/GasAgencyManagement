@@ -1,0 +1,44 @@
+i want to create project in visual studio , 
+create strucutre for that , 
+project is Gas Agency Management system 
+
+use mysql database. which host at localdb . 
+
+Customer 
+manage customer , create update delete 
+customerid , validate eery field where auto createa custoemr id , and not update via user , 
+name more then 3 char
+phoneno take valid pyone number
+address ,  validate address 
+date of date (no time save date) valid data and added auto in database
+
+
+cylinder stock 
+cylinder type which only main 
+  DOMESTIC = "Domestic Cylinders",
+  COMMERCIAL = "Commercial Cylinders",
+  SMALL_PORTABLE = "Small / Portable Cylinders",
+  INDUSTRIAL = "Industrial Cylinders",
+  SPECIALIZED = "Specialized Gas Cylinders"
+
+the cylinder types create in database if not exist , 
+and with property 
+stock, price , gst apply 
+make validate on oll filed like data type , value not goes to negitive. and unusual inputs 
+
+booking
+in booking get customer details 
+and get cylinder details and check a cylider is in stock , or not , if not then not book cylider. 
+in booking save regard cylider and customer and with items count. 
+
+billing 
+in billiing 
+getting the booking , customer , cylinder types and make bill and print the bill. 
+
+last and leat report 
+in report section print three . where first report regard customer , second report regard cylider stocks. 
+third are regard booking report. and forth are billing regard report . 
+the reports are include in their regard section. 
+like the button of billing reports and inlcude in biling section not any seprate report section 
+
+

@@ -1,0 +1,104 @@
+# =========================
+
+# Visual Studio / .NET .gitignore
+
+# =========================
+
+## Build results
+
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]uild[Ll]og.*
+
+## Visual Studio cache/options
+
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Rider
+
+.idea/
+
+## VS Code
+
+.vscode/
+
+## Logs
+
+*.log
+
+## NuGet
+
+*.nupkg
+packages/
+.nuget/
+
+## OS files
+
+.DS_Store
+Thumbs.db
+
+## Test results
+
+TestResults/
+*.trx
+
+## Publish output
+
+publish/
+*.Publish.xml
+
+## Resharper
+
+_ReSharper*/
+*.DotSettings.user
+
+## SQL Server files
+
+*.mdf
+*.ldf
+
+## IIS Express
+
+/.vs/config/applicationhost.config
+
+## Windows Azure
+
+csx/
+*.build.csdef
+
+## Backup & temp files
+
+*.bak
+*.tmp
+*.temp
+
+## DotCover
+
+*.dotCover
+
+## Coverlet
+
+coverage/
+
+## Others
+
+*.cache
+*.pidb
+*.svclog
+*.scc
+
+## Visual Basic specific
+
+*.vbproj.user
+
+# End of file
